@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sentiment Aries Web</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; background: linear-gradient(135deg,#f8fafc,#e8f0ff); }
+    .card { background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 6px 18px rgba(0,0,0,0.08); max-width: 800px; margin: auto; }
+    textarea { width: 100%; padding: .6rem; border-radius: 6px; border: 1px solid #ddd; }
+    button { padding: .6rem 1rem; border-radius: 6px; border: none; cursor: pointer; }
+    .result { margin-top: 1rem; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Sentiment & Emotion Detector</h1>
+    <p>Type some text and choose an action.</p>
+    <textarea id="textInput" rows="6" placeholder="Enter text..."></textarea>
+    <div style="margin-top: .8rem;">
+      <button onclick="callSentiment()">Analyze Sentiment</button>
+      <button onclick="callEmotion()">Detect Emotion</button>
+    </div>
+    <div class="result" id="result"></div>
+  </div>
+
+<script>
+async function callApi(path, body) {
+  const res = await fetch(path, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(body)
+  });
+  return res.json();
+}
+
+async function callSentiment() {
+  const text = document.getElementById('textInput').value;
+  const data = await callApi('/api/sentiment', {text: text});
+  document.getElementById('result').innerText = "Sentiment: " + JSON.stringify(data);
+}
+
+async function callEmotion() {
+  const text = document.getElementById('textInput').value;
+  const data = await callApi('/api/emotion', {text: text});
+  document.getElementById('result').innerText = "Emotion: " + JSON.stringify(data);
+}
+</script>
+</body>
+</html>
